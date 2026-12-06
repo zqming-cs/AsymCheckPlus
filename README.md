@@ -1,4 +1,5 @@
-# AsymCheck+: Efficient Asymmetric Partitioned Checkpointing for Distributed Large Language Model Training
+# AsymCheck+: Enabling Efficient Asymmetric Partitioned Checkpointing for Distributed LLM Training Systems
+
 
 **AsymCheck+** is an enhanced asymmetric partitioned checkpointing framework designed to reduce checkpointing overhead in distributed large language model (LLM) training. Building on **AsymCheck (DAC 2026)**, which exploits asymmetric communication idle periods in forward and backward passes for checkpoint partitioning, AsymCheck+ introduces two new system-level optimizations to further improve checkpointing efficiency.
 
@@ -22,8 +23,8 @@ This repository provides the implementations of **AsymCheck and AsymCheck+**, al
 ### AsymCheck and AsymCheck+
 
 - **AsymCheck:** Asymmetric Partitioned Checkpointing (DAC 2026), incorporating asymmetric snapshot partitioning, selective partition differential compression, and optimal batched flushing.
-- **AsymCheck+-A:** Extends AsymCheck with bandwidth-aware adaptive snapshot partitioning.
-- **AsymCheck+:** Further incorporates mixed-frequency partition snapshotting to reduce GPU-to-CPU snapshotting and persistence overhead.
+- **AsymCheck+A:** Extends AsymCheck with bandwidth-aware adaptive snapshot partitioning.
+- **AsymCheck+(A+M):** Further incorporates mixed-frequency partition snapshotting to reduce GPU-to-CPU snapshotting and persistence overhead.
 
 ### State-of-the-Art Checkpointing Systems
 
