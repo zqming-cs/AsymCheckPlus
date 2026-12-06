@@ -127,13 +127,34 @@ cd asymcheckplus/example/llm/bloom
 bash run_clm_no_trainer_bloom_ds_asymcheckplus.sh
 ```
 
-# Datasets
+
+## **Citation**
+
+AsymCheck: Asymmetric Partitioned Checkpointing for Efficient Large Language Model Training
+
+If you are using this repository for your paper, please cite our work
+```
+@inproceedings{ming2026asymcheck,
+  title={AsymCheck: Asymmetric Partitioned Checkpointing for Efficient Large Language Model Training},
+  author={Zhangqiang Ming and Yuchong Hu and Zhiyuan Luo and Patrick P.C. Lee and Yuanhao Shu and Wenxiang Zhou and Xinjue Zheng and Dan Feng},
+  booktitle={Proceedings of the 63rd Design Automation Conference (DAC2026)},
+  url={https://doi.org/10.1145/3770743.3803982}
+  year={2026}
+}
+```
+
+
+
+# Referred Datasets
 
 The following datasets are used in our experiments:
 
-- **WikiText-103/2:** [Hugging Face WikiText](https://huggingface.co/datasets/wikitext)
-- **SQuAD:** [Stanford Question Answering Dataset](https://rajpurkar.github.io/SQuAD-explorer/)
-- **ImageNet:** [ImageNet](https://www.image-net.org/)
+- Wikitex-2/103: [https://huggingface.co/datasets/wikitext](https://huggingface.co/datasets/wikitext)
+- SQuAD: [https://rajpurkar.github.io/SQuAD-explorer/](https://rajpurkar.github.io/SQuAD-explorer/)
+- ImageNet: [https://www.image-net.org/](https://www.image-net.org/)
+- CIFAR-100: [https://www.cs.utoronto.ca/~kriz/cifar.html](https://www.cs.utoronto.ca/~kriz/cifar.html)
+
+
 
 
 # License
