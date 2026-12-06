@@ -31,9 +31,13 @@ We implement and integrate the following state-of-the-art checkpointing systems 
 
 - [PCCheck](https://github.com/eth-easl/pccheck)
 - [DataStates-LLM](https://github.com/DataStates/datastates-llm)
-- [Gemini](https://github.com/DAC26-APCheck/APCheck/tree/main/gemini)
+- [Gemini](https://github.com/zqming-cs/AsymCheckPlus/tree/main/gemini)
 - [CheckFreq](https://github.com/msr-fiddle/CheckFreq)
 - [ExCP](https://github.com/Gaffey/ExCP)
+- [LowDiff](https://github.com/YuchongHu/LowDiff)
+- [AsymCheck](https://github.com/zqming-cs/AsymCheckPlus/tree/main/asymcheck)
+
+
 
 # Implementation
 
@@ -88,7 +92,7 @@ If DeepSpeed installation with NCCL fails, please refer to the [DeepSpeed instal
 
 # Quick Start
 
-We provide implementations of seven checkpointing solutions: ExCP, DataStates-LLM, PCCheck, Gemini, CheckFreq, AsymCheck, and AsymCheck+.
+We provide implementations of seven checkpointing solutions: ExCP, DataStates-LLM, PCCheck, Gemini, CheckFreq, LowDiff, AsymCheck, and AsymCheck+.
 
 For each checkpointing solution, we provide training scripts for six representative models: GPT-2, BERT, RoBERTa, BLOOM, ResNet, and ViT.
 
