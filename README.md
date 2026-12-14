@@ -1,6 +1,6 @@
 # AsymCheck+: Enabling Efficient Asymmetric Partitioned Checkpointing for Distributed LLM Training Systems
 
-**AsymCheck+** is an enhanced asymmetric partitioned checkpointing framework designed to reduce checkpointing overhead in distributed large language model (LLM) training. Building on **AsymCheck (DAC 2026)**, which exploits asymmetric communication idle periods in forward and backward passes for checkpoint partitioning, AsymCheck+ introduces two new system-level optimizations to further improve checkpointing efficiency:
+**AsymCheck+** is an enhanced asymmetric partitioned checkpointing framework designed to reduce checkpointing overhead in distributed large language model (LLM) training. Building on **[AsymCheck](https://dl.acm.org/doi/10.1145/3770743.3803982) (DAC 2026)**, which exploits asymmetric communication idle periods in forward and backward passes for checkpoint partitioning, AsymCheck+ introduces two new system-level optimizations to further improve checkpointing efficiency:
 
 - **Bandwidth-Aware Adaptive Snapshot Partitioning:** Dynamically adjusts snapshot partition sizes according to profiled PCIe bandwidth utilization, using smaller partitions under high utilization and larger partitions under low utilization to mitigate training stalls.
 - **Mixed-Frequency Partition Snapshotting:** Assigns checkpoint partitions to high- and low-frequency snapshotting groups based on their differential sparsity, reducing GPU-to-CPU snapshot transfers and persistence overhead.
@@ -123,6 +123,21 @@ cd asymcheckplus/example/llm/bloom
 bash run_clm_no_trainer_bloom_ds_asymcheckplus.sh
 ```
 
+<!-- ## Reproducing Paper Results
+
+We provide scripts for reproducing the experimental results reported in our DAC 2026 and TACO papers.
+
+The experiments cover the following aspects:
+
+- Average training iteration time and checkpointing time.
+- Checkpointing frequency and checkpoint size.
+- Ablation studies of AsymCheck and AsymCheck+.
+- Failure recovery performance and training accuracy.
+- Checkpoint flushing and differential compression overhead.
+- Sensitivity to PCIe bandwidth variations.
+- System scalability and CPU memory overhead.
+
+Please refer to the experiment scripts and configuration files in this repository for the corresponding workloads and checkpointing methods. -->
 
 ## **Citation**
 
