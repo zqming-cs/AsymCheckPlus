@@ -1,18 +1,14 @@
 # AsymCheck+: Enabling Efficient Asymmetric Partitioned Checkpointing for Distributed LLM Training Systems
 
+**AsymCheck+** is an enhanced asymmetric partitioned checkpointing framework designed to reduce checkpointing overhead in distributed large language model (LLM) training. Building on **AsymCheck (DAC 2026)**, which exploits asymmetric communication idle periods in forward and backward passes for checkpoint partitioning, AsymCheck+ introduces two new system-level optimizations to further improve checkpointing efficiency:
 
-**AsymCheck+** is an enhanced asymmetric partitioned checkpointing framework designed to reduce checkpointing overhead in distributed large language model (LLM) training. Building on **AsymCheck (DAC 2026)**, which exploits asymmetric communication idle periods in forward and backward passes for checkpoint partitioning, AsymCheck+ introduces two new system-level optimizations to further improve checkpointing efficiency.
-
-Existing partitioned checkpointing systems typically employ static partitioning, using predefined partition sizes throughout training. However, PCIe bandwidth utilization varies substantially at runtime, making static partitioning inefficient. Large partitions can cause bandwidth contention under high PCIe utilization, while small partitions incur substantial transfer startup overhead under low utilization. To address these limitations, **AsymCheck+ dynamically adjusts snapshot partition sizes based on profiled PCIe bandwidth utilization**, using smaller partitions under high utilization and larger partitions under low utilization to further mitigate training stalls.
-
-Furthermore, AsymCheck+ incorporates two system-level optimizations:
-
-- **Bandwidth-Aware Adaptive Snapshot Partitioning:** Dynamically adjusts snapshot partition sizes according to profiled PCIe bandwidth utilization to mitigate bandwidth contention and transfer startup overhead.
+- **Bandwidth-Aware Adaptive Snapshot Partitioning:** Dynamically adjusts snapshot partition sizes according to profiled PCIe bandwidth utilization, using smaller partitions under high utilization and larger partitions under low utilization to mitigate training stalls.
 - **Mixed-Frequency Partition Snapshotting:** Assigns checkpoint partitions to high- and low-frequency snapshotting groups based on their differential sparsity, reducing GPU-to-CPU snapshot transfers and persistence overhead.
 
 AsymCheck+ also retains AsymCheck's selective partition differential compression and optimal batched flushing mechanisms to reduce compression and persistence overhead.
 
-Experiments on local and cloud clusters with representative LLMs demonstrate that AsymCheck+ reduces average training iteration time by up to **32.14%** and checkpointing time by up to **74.06%** compared with state-of-the-art checkpointing systems, while maintaining training accuracy close to the no-checkpointing baseline.
+Experiments on local and cloud clusters with representative LLMs demonstrate that AsymCheck+ reduces average training iteration time by up to **32.1%** compared with state-of-the-art partitioned and differential checkpointing methods, and checkpointing time by up to **74.0%** compared with partitioned checkpointing methods that save full model states, while maintaining training accuracy close to the no-checkpointing baseline.
+
 
 # Introduction
 
@@ -23,8 +19,8 @@ This repository provides the implementations of **AsymCheck and AsymCheck+**, al
 ### AsymCheck and AsymCheck+
 
 - **AsymCheck:** Asymmetric Partitioned Checkpointing (DAC 2026), incorporating asymmetric snapshot partitioning, selective partition differential compression, and optimal batched flushing.
-- **AsymCheck+A:** Extends AsymCheck with bandwidth-aware adaptive snapshot partitioning.
-- **AsymCheck+(A+M):** Further incorporates mixed-frequency partition snapshotting to reduce GPU-to-CPU snapshotting and persistence overhead.
+- **AsymCheck+/A:** Extends AsymCheck with bandwidth-aware adaptive snapshot partitioning.
+- **AsymCheck+/AM:** Further incorporates mixed-frequency partition snapshotting to reduce GPU-to-CPU snapshotting and persistence overhead.
 
 ### State-of-the-Art Checkpointing Systems
 
@@ -64,10 +60,10 @@ The overall system architecture of AsymCheck+ is illustrated below.
 
 The following software dependencies are required:
 
-- Python >= 3.12
+- Python >= 3.14
 - PyTorch >= 1.3
 - CUDA 12.6
-- DeepSpeed 0.14.5
+- DeepSpeed 0.18.2
 - NCCL 2.20.5
 - Hadoop 3.3.6
 - Hugging Face Transformers 0.24.6
@@ -77,10 +73,10 @@ The following software dependencies are required:
 Clone the repository and install the dependencies:
 
 ```shell
-git clone https://github.com/zqming-cs/AsymCheck
-cd AsymCheck
+git clone https://github.com/zqming-cs/AsymCheckPlus
+cd AsymCheckPlus
 pip install -r requirements.txt
-python setup.py
+pip install -e .
 ```
 
 If the pip installation fails, try upgrading pip:
@@ -95,7 +91,7 @@ If DeepSpeed installation with NCCL fails, please refer to the [DeepSpeed instal
 
 We provide implementations of seven checkpointing solutions: ExCP, DataStates-LLM, PCCheck, Gemini, CheckFreq, LowDiff, AsymCheck, and AsymCheck+.
 
-For each checkpointing solution, we provide training scripts for six representative models: GPT-2, BERT, RoBERTa, BLOOM, ResNet, and ViT.
+For each checkpointing solution, we provide training scripts for six representative models: GPT2, BERT, RoBERTa, BLOOM, ResNet, and ViT.
 
 The following examples demonstrate how to launch 10B-scale LLM training jobs using AsymCheck+.
 
